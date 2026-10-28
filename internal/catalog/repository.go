@@ -196,12 +196,12 @@ func buildMetricsQuery(tableName string, pointKind string, conditionsStr string)
 			MetricName AS Name,
 			topK(1)(MetricDescription)[1] AS Description,
 			topK(1)(MetricUnit)[1] AS Unit,
-			groupUniqArray(ServiceName) AS Services,
+			groupUniqArray(firstNonDefault(ExplorvizServiceName, ServiceName)) AS Services,
 			groupUniqArrayIf(ExplorvizTelemetryKey, ExplorvizTelemetryKey <> '') AS Entities,
 			'` + pointKind + `' AS PointKind
 		FROM ` + tableName + `
 		WHERE
-			ServiceName <> '' AND ` + conditionsStr + `
+			firstNonDefault(ExplorvizServiceName, ServiceName) <> '' AND ` + conditionsStr + `
 		GROUP BY MetricName
 	`
 }
