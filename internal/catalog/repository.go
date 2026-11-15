@@ -8,6 +8,8 @@ import (
 
 	"github.com/ClickHouse/clickhouse-go/v2"
 	"github.com/ClickHouse/clickhouse-go/v2/lib/driver"
+
+	"github.com/ExplorViz/metrics-service/internal/instrumentation"
 )
 
 type Repository struct {
@@ -179,8 +181,10 @@ func (r *Repository) findMetricsCatalog(ctx context.Context, landscapeToken stri
 			PointKind
 		FROM metrics_catalog
 		` + postconditionsStr + ordering + queryLimit
-
 	metrics := []MetricsCatalogItem{}
+
+	span := instrumentation.StartClickHouseSpan(ctx, "SELECT metrics_catalog", query, queryParams)
+	defer span.End()
 
 	err := r.Conn.Select(ctx, &metrics, query, queryParams...)
 	if err != nil {
