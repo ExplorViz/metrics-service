@@ -1,0 +1,22 @@
+# Files that are not needed to build the service. Excluding them keeps the
+# build context small and prevents unrelated changes (e.g. to the README or CI
+# configuration) from invalidating the cached compile layer.
+.git
+.github
+.gitlab-ci.yml
+.gitignore
+.dockerignore
+.editorconfig
+.golangci.yml
+.idea
+.vscode
+.DS_Store
+.dev
+Dockerfile
+LICENSE
+Makefile
+/README.md
+githooks
+
+# Local build output
+/metrics-service
